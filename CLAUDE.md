@@ -1263,6 +1263,22 @@ detalle técnico completo de arquitectura y setup.
       "Azulay Digital" (a armar). Al 1-12 la WABA seguía PENDING y
       `business_verification_status: not_verified`. Como es עוסק פטור,
       los planes se cobran sin IVA.
+    - ✅ **Página del negocio publicada (1-12-2026): https://azulay-digital.web.app**
+      (+ `/privacy`), sitio nuevo de Firebase Hosting `azulay-digital`,
+      carpeta `website-azulay/`. Hebreo + inglés: qué hace el sistema,
+      nombre legal, dirección, tel. +972 54-314-7000 y mail
+      flowsivan613@gmail.com — los mismos datos que van en Meta.
+- ✅ **Deploy de planes/cobro/"Mis clientes"/pedidos de cambio — HECHO
+  (1-12-2026).** `firebase login` con flowsivan613@gmail.com (tiene acceso
+  al proyecto). `functions/.env` reconstruido desde las variables de las
+  funciones publicadas (API de Cloud Functions v2), sin
+  `FUNCTION_REGION` (reservada) ni `TRANZILA_SUBSCRIPTION_SUM`. Node 20
+  fue dado de baja por Google el 30-10 → `functions/package.json` pasó a
+  **Node 22**. 53 funciones ACTIVE (2 en me-west1: lealtad y lista de
+  espera), reglas e índices publicados, panel publicado (41 rutas).
+  `flow613@gmail.com` ya tiene `isSuperAdmin: true`. Recordatorio único
+  45 min antes ya en producción. Falta solo el bot (Railway) con el
+  multi-número y el arreglo de "cancelar".
     - El nombre visible quedó "Azulay Digital" — cambiarlo a
       "המספרה של יעקב" cuando la cuenta esté aprobada (Meta lo revisa).
   - ⬜ Falta: (1) `register` del 076 y nombre visible (ver arriba) y
