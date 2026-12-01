@@ -1255,6 +1255,14 @@ detalle técnico completo de arquitectura y setup.
       usuario** (seguía PENDING; un `register` de prueba el 19-11 dio
       "cuenta de WhatsApp Business no verificada"). Retomar cuando el
       usuario tenga el עוסק פטור / verificación del negocio.
+    - ✅ **עוסק פטור obtenido (registro 17-11-2026)**: שם העוסק "אזולאי
+      מיגל מנחם", **כינוי העסק "אזולאי דיגיטל"** (= "Azulay Digital", el
+      nombre del portafolio de Meta — coinciden), domicilio HaRav
+      Shaulzon 51 dpto 25, Jerusalén. Siguiente: verificación del negocio
+      en Meta (Centro de seguridad) con ese papel + página web propia de
+      "Azulay Digital" (a armar). Al 1-12 la WABA seguía PENDING y
+      `business_verification_status: not_verified`. Como es עוסק פטור,
+      los planes se cobran sin IVA.
     - El nombre visible quedó "Azulay Digital" — cambiarlo a
       "המספרה של יעקב" cuando la cuenta esté aprobada (Meta lo revisa).
   - ⬜ Falta: (1) `register` del 076 y nombre visible (ver arriba) y
