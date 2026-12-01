@@ -1357,6 +1357,16 @@ detalle técnico completo de arquitectura y setup.
     antes de ~5, inscribirse como **Tech Provider** de Meta y programar el
     "registro integrado" (cada barbería con su propia cuenta de WhatsApp
     conectada a la app) — sin tope de 20 ni problemas de nombre.
+- 🗺️ **PLAN DE ACCIÓN "alta de barberías de la A a la Z" — ACORDADO
+  (1-12-2026), esperando que el usuario diga "actúa".** Ver
+  `docs/plan-alta-barberias.md`. Resumen: lotes de números virtuales de
+  Telnyx (llamadas + WhatsApp oficial en el mismo número), **pre‑verificados
+  en Meta** (función de Tech Provider, 90 días), y el barbero conecta su
+  propia cuenta con el botón "Conectar WhatsApp" (Embedded Signup **v4** —
+  v2/v3 murieron el 15‑10‑2026). Requiere: verificación del negocio (el
+  usuario la sube el 2-12), Tech Provider + App Review, permiso
+  `business_management` para `bot-citas`. Todavía no se programó nada de
+  este plan.
 - 📊 **Panel simulado de 80 compradores — COMPLETO (12-11-2026).** Resumen
   en `reports/Panel simulado 4 segmentos.md`: España 4/20 (€29 entra),
   barberías religiosas 0/20 (el freno es el modelo sin turnos, no el
