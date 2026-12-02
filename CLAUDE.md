@@ -1268,6 +1268,12 @@ detalle técnico completo de arquitectura y setup.
       carpeta `website-azulay/`. Hebreo + inglés: qué hace el sistema,
       nombre legal, dirección, tel. +972 54-314-7000 y mail
       flowsivan613@gmail.com — los mismos datos que van en Meta.
+    - 🌐 **Dominio propio (2-12-2026): https://usarinteligencia.com** (+ `/privacy`)
+      sirve la misma página `azulay-digital` (www redirige al dominio raíz).
+      Meta rechazó `azulay-digital.web.app` en la verificación ("dominio
+      común"). El dominio es del usuario (Namecheap); DNS: A @ 199.36.158.100,
+      TXT @ hosting-site=azulay-digital, CNAME www azulay-digital.web.app.
+      Conectado por la API de Firebase Hosting (customDomains).
 - ✅ **Deploy de planes/cobro/"Mis clientes"/pedidos de cambio — HECHO
   (1-12-2026).** `firebase login` con flowsivan613@gmail.com (tiene acceso
   al proyecto). `functions/.env` reconstruido desde las variables de las
