@@ -1274,6 +1274,20 @@ detalle técnico completo de arquitectura y setup.
       común"). El dominio es del usuario (Namecheap); DNS: A @ 199.36.158.100,
       TXT @ hosting-site=azulay-digital, CNAME www azulay-digital.web.app.
       Conectado por la API de Firebase Hosting (customDomains).
+    - ⏸️ **Verificación del negocio en Meta — EN CURSO, sin enviar (2-12-2026).**
+      Datos cargados: Israel · "Sociedad unipersonal" · nombre
+      `אזולאי מיגל מנחם` + alternativo `אזולאי דיגיטל` · dirección del
+      certificado · web https://usarinteligencia.com. Documento 1: אישור
+      עוסק פטור como "Registro o licencia del negocio" (nombre + dirección,
+      SIN teléfono). Meta pide un 2º documento con nombre legal + teléfono:
+      el 054-314-7000 está a nombre de la esposa → NO sirve. Plan: usar la
+      línea kosher de Hot Mobile **053-417-2122** (a nombre del usuario).
+      La factura de julio dice "מנחם אזולאי" (falta "מיגל") → riesgo de
+      rechazo por nombre. Siguiente: revisar la factura de este mes; si el
+      nombre sigue incompleto, que llame a Hot Mobile para poner el nombre
+      completo. Si se usa ese número: cambiarlo también en la web
+      (website-azulay) y pedir el código por LLAMADA (kosher, sin SMS).
+      Quedan los 3 intentos.
 - ✅ **Deploy de planes/cobro/"Mis clientes"/pedidos de cambio — HECHO
   (1-12-2026).** `firebase login` con flowsivan613@gmail.com (tiene acceso
   al proyecto). `functions/.env` reconstruido desde las variables de las
