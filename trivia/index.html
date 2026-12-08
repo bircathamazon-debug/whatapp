@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>טריוויה משפחתית – חנוכה</title>
+<meta name="claude:search" content="Hebrew family trivia game for a projector, Hanukkah themed with gold on navy. Five categories of ten questions each: dreams, dilemmas, funny votes and challenges, guess-the-answer, and warm conversation prompts. Keyboard controls, scoreboard and small rewards. Similar to a conversation-cards or party quiz game.">
 <style>
   :root{
     --gold:#e9c46a; --gold2:#b8862b; --cream:#fff4d6; --ink:#0d1330; --ink2:#1a2252;
@@ -174,8 +175,9 @@ const CATS = [
 /* ============ מצב ============ */
 const $ = s => document.querySelector(s);
 let st = {screen:"title", cat:0, i:0, rev:false, done:{}};
-let scores = JSON.parse(localStorage.getItem("trivia_scores")||"null") || PLAYERS.map(()=>0);
-const save = () => localStorage.setItem("trivia_scores", JSON.stringify(scores));
+let scores; try{ scores = JSON.parse(localStorage.getItem("trivia_scores")||"null"); }catch(e){}
+scores = scores || PLAYERS.map(()=>0);
+const save = () => { try{ localStorage.setItem("trivia_scores", JSON.stringify(scores)); }catch(e){} };
 
 function scoresHTML(){
   return `<div class="scores">`+PLAYERS.map((p,i)=>
@@ -271,7 +273,7 @@ function addPoint(i,d){
 
 document.addEventListener("keydown",e=>{
   const k=e.key;
-  if(k==="f"||k==="F"||k==="כ"){ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); return;}
+  if(k==="f"||k==="F"||k==="כ"){ try{ (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{}); }catch(err){} return;}
   if(st.screen==="menu"){
     if(/^[1-5]$/.test(k)) return openCat(+k-1);
     if(k==="0") return go("end");
