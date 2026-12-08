@@ -4,290 +4,243 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>טריוויה משפחתית – חנוכה</title>
-<meta name="claude:search" content="Hebrew family trivia game for a projector, Hanukkah themed with gold on navy. Five categories of ten questions each: dreams, dilemmas, funny votes and challenges, guess-the-answer, and warm conversation prompts. Keyboard controls, scoreboard and small rewards. Similar to a conversation-cards or party quiz game.">
+<meta name="claude:search" content="Minimalist Hebrew family conversation game for a projector, Hanukkah evening. Five categories of ten deep, reflective questions: dreams and future, life dilemmas, funny reveals, self-awareness and family. Elegant dark and gold design, follow-up prompts, thinking timer, keyboard controls and small reward points. Similar to a conversation-cards or deep-questions party game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Heebo:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --gold:#e9c46a; --gold2:#b8862b; --cream:#fff4d6; --ink:#0d1330; --ink2:#1a2252;
-    --card:rgba(255,244,214,.07); --line:rgba(233,196,106,.55);
-  }
+  :root{--gold:#c9a45c;--gold-d:#8a6f3b;--ivory:#f1e9d6;--bg:#09090c;--line:rgba(201,164,92,.35)}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;overflow:hidden}
-  body{
-    font-family:"Frank Ruhl Libre","David Libre","Heebo","Assistant","Arial Hebrew",Arial,sans-serif;
-    color:var(--cream);
-    background:radial-gradient(ellipse at 50% 0%,#27327a 0%,#141a45 45%,#080b1f 100%);
-  }
-  /* soft bokeh lights */
+  body{background:var(--bg);color:var(--ivory);font-family:"Heebo","Assistant","Arial Hebrew",Arial,sans-serif;font-weight:300}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;
-    background:
-      radial-gradient(circle at 12% 80%,rgba(233,196,106,.18) 0 90px,transparent 91px),
-      radial-gradient(circle at 88% 70%,rgba(233,196,106,.14) 0 130px,transparent 131px),
-      radial-gradient(circle at 78% 15%,rgba(233,196,106,.10) 0 70px,transparent 71px),
-      radial-gradient(circle at 20% 20%,rgba(233,196,106,.08) 0 110px,transparent 111px);
-    animation:drift 14s ease-in-out infinite alternate}
-  @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+    background:radial-gradient(ellipse 70% 55% at 50% 118%,rgba(201,164,92,.20),transparent 70%),
+               radial-gradient(ellipse 60% 40% at 50% -10%,rgba(60,70,130,.18),transparent 70%)}
+  .serif{font-family:"Frank Ruhl Libre","David Libre","David","Times New Roman",serif}
+  #app{position:relative;height:100%;display:flex;flex-direction:column;padding:3.2vh 5vw 2.4vh}
+  .fade{animation:fade .6s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-  #app{position:relative;height:100%;display:flex;flex-direction:column;padding:2.2vh 4vw}
-  .top{display:flex;align-items:center;justify-content:space-between;min-height:7vh}
-  .chip{border:1.5px solid var(--line);border-radius:999px;padding:.7vh 1.6vw;font-size:clamp(14px,2.2vh,26px);color:var(--gold);background:var(--card)}
-  .main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3vh;min-height:0}
+  /* top */
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:clamp(13px,2vh,22px);letter-spacing:.12em;color:var(--gold)}
+  .seg{display:flex;gap:6px;flex:1;max-width:36vw;margin:0 2vw}
+  .seg i{flex:1;height:2px;background:rgba(201,164,92,.18)}
+  .seg i.on{background:var(--gold)}
+  .seg i.cur{background:var(--ivory)}
 
-  h1.title{font-size:clamp(44px,12vh,150px);font-weight:900;color:var(--gold);
-    text-shadow:0 0 30px rgba(233,196,106,.45);line-height:1.1}
-  .sub{font-size:clamp(20px,4vh,48px);opacity:.9}
-  .menorah{display:flex;gap:2.2vw;align-items:flex-end;justify-content:center;margin:1vh 0}
-  .candle{width:1.6vw;min-width:14px;height:9vh;background:linear-gradient(#fff4d6,#d9b36a);border-radius:3px;position:relative}
-  .candle.shamash{height:12vh;margin:0 .6vw}
-  .candle::before{content:"";position:absolute;left:50%;top:-2.6vh;width:1.1vw;min-width:10px;height:2.6vh;transform:translateX(-50%);
-    background:radial-gradient(ellipse at 50% 80%,#fff 0%,#ffd66b 40%,#ff8a1f 75%,transparent 76%);
-    border-radius:50% 50% 50% 50%/65% 65% 35% 35%;animation:flick 1.1s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px #ffb23f)}
-  .candle:nth-child(even)::before{animation-delay:.3s}
-  .candle:nth-child(3n)::before{animation-delay:.6s}
-  @keyframes flick{from{transform:translateX(-50%) scale(1,1)}to{transform:translateX(-50%) scale(.88,1.12)}}
+  .main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0}
 
-  .btn{font:inherit;cursor:pointer;color:var(--ink);background:linear-gradient(#f4d98a,#cf9f3d);border:none;border-radius:999px;
-    padding:1.4vh 3.5vw;font-size:clamp(20px,3.6vh,44px);font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.4)}
-  .btn:hover{filter:brightness(1.08)}
-  .btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--line);box-shadow:none}
+  /* title */
+  .menorah{width:min(34vw,520px);height:auto;margin-bottom:5vh}
+  .flame{animation:fl 2.4s ease-in-out infinite alternate;transform-origin:center bottom;transform-box:fill-box}
+  @keyframes fl{from{opacity:.75;transform:scale(1)}to{opacity:1;transform:scale(1.15,1.25)}}
+  h1{font-weight:300;font-size:clamp(46px,12vh,150px);letter-spacing:.02em;line-height:1.1}
+  .rule{width:90px;height:1px;background:var(--gold);margin:3.5vh auto}
+  .sub{font-size:clamp(16px,2.8vh,32px);color:var(--gold);letter-spacing:.3em}
 
-  .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2vh 2vw;width:min(92vw,1500px)}
-  .cat{cursor:pointer;border:2px solid var(--line);border-radius:28px;padding:3vh 1.5vw;background:var(--card);
-    display:flex;flex-direction:column;gap:1vh;align-items:center;transition:.15s}
-  .cat:hover{transform:translateY(-4px);background:rgba(233,196,106,.16)}
-  .cat .em{font-size:clamp(34px,7vh,86px)}
-  .cat .nm{font-size:clamp(22px,4.4vh,54px);font-weight:800;color:var(--gold)}
-  .cat .ds{font-size:clamp(14px,2.2vh,26px);opacity:.8}
-  .cat .dn{font-size:clamp(14px,2.2vh,26px);color:#8ee3a1}
-  .cat .k{font-size:clamp(12px,1.8vh,20px);opacity:.55}
+  /* menu */
+  .list{width:min(86vw,1250px);display:flex;flex-direction:column}
+  .row{display:flex;align-items:baseline;gap:3vw;padding:2.4vh 0;border-top:1px solid var(--line);cursor:pointer;transition:.25s}
+  .row:last-child{border-bottom:1px solid var(--line)}
+  .row:hover{padding-right:1.5vw;background:linear-gradient(270deg,rgba(201,164,92,.08),transparent)}
+  .row .no{font-family:"Frank Ruhl Libre",serif;font-size:clamp(20px,3.6vh,44px);color:var(--gold);min-width:3.2ch;text-align:left;direction:ltr}
+  .row .nm{font-family:"Frank Ruhl Libre",serif;font-size:clamp(26px,5.2vh,64px);font-weight:400;flex:1;text-align:right}
+  .row .ds{font-size:clamp(14px,2.2vh,26px);color:rgba(241,233,214,.55)}
+  .row .dn{width:9px;height:9px;border-radius:50%;background:var(--gold)}
 
-  .qcard{width:min(90vw,1600px);border:2.5px solid var(--line);border-radius:44px;padding:5vh 4vw;
-    background:linear-gradient(180deg,rgba(255,244,214,.10),rgba(255,244,214,.04));
-    box-shadow:0 0 60px rgba(233,196,106,.14) inset,0 10px 50px rgba(0,0,0,.35);
-    display:flex;flex-direction:column;gap:3vh;align-items:center;animation:pop .35s ease}
-  @keyframes pop{from{opacity:0;transform:scale(.97) translateY(10px)}to{opacity:1;transform:none}}
-  .badge{background:linear-gradient(#f4d98a,#cf9f3d);color:var(--ink);font-weight:800;border-radius:999px;padding:.6vh 2vw;font-size:clamp(16px,3vh,34px)}
-  .qtext{font-size:clamp(28px,6.4vh,84px);line-height:1.3;font-weight:700}
-  .who{font-size:clamp(18px,3.2vh,40px);color:var(--gold)}
-  .answer{font-size:clamp(24px,5vh,64px);color:#0d1330;background:linear-gradient(#f4d98a,#cf9f3d);border-radius:24px;padding:1.6vh 3vw;font-weight:800;animation:pop .3s ease}
-  .hide{visibility:hidden}
-  .go{font-size:clamp(14px,2.4vh,28px);opacity:.6}
+  /* question */
+  .cat{font-size:clamp(14px,2.4vh,28px);letter-spacing:.35em;color:var(--gold);margin-bottom:4vh}
+  .q{font-family:"Frank Ruhl Libre","David Libre",serif;font-weight:400;font-size:clamp(34px,7.4vh,96px);line-height:1.38;max-width:min(80vw,1500px);text-wrap:balance}
+  .fu{margin-top:5vh;font-size:clamp(20px,3.6vh,46px);color:var(--gold);font-weight:300;max-width:min(70vw,1200px);line-height:1.5;border-top:1px solid var(--line);padding-top:3vh;animation:fade .6s both}
+  .fu small{display:block;letter-spacing:.3em;font-size:.5em;margin-bottom:1vh;opacity:.7}
+  .timer{position:absolute;left:5vw;right:5vw;bottom:11.5vh;height:1px;background:rgba(201,164,92,.15)}
+  .timer b{position:absolute;right:0;top:0;height:1px;background:var(--gold);width:100%}
+  .timer.run b{animation:tm var(--d) linear forwards}
+  @keyframes tm{to{width:0}}
 
-  .bottom{display:flex;align-items:center;justify-content:space-between;gap:1.5vw;min-height:11vh}
-  .scores{display:flex;gap:.9vw;flex-wrap:wrap}
-  .pl{cursor:pointer;user-select:none;border:1.5px solid var(--line);border-radius:18px;padding:.7vh 1.1vw;background:var(--card);
-    display:flex;gap:.7vw;align-items:center;font-size:clamp(14px,2.4vh,28px)}
-  .pl b{background:var(--gold);color:var(--ink);border-radius:50%;min-width:2.9vh;height:2.9vh;display:inline-flex;align-items:center;justify-content:center;font-size:clamp(12px,2vh,22px)}
-  .pl .n{font-weight:800;color:var(--gold);font-size:clamp(16px,3vh,34px)}
-  .pl.bump{animation:bump .5s}
-  @keyframes bump{40%{transform:scale(1.18);background:rgba(233,196,106,.4)}}
-  .hint{font-size:clamp(11px,1.7vh,18px);opacity:.55;text-align:left;max-width:30vw;line-height:1.5}
+  /* bottom */
+  .bottom{display:flex;justify-content:space-between;align-items:center;min-height:8vh;gap:2vw}
+  .scores{display:flex;gap:2.2vw}
+  .pl{cursor:pointer;user-select:none;font-size:clamp(13px,2vh,22px);color:rgba(241,233,214,.5);display:flex;gap:.6vw;align-items:baseline;transition:.2s}
+  .pl:hover{color:var(--ivory)}
+  .pl .n{font-family:"Frank Ruhl Libre",serif;font-size:1.7em;color:var(--gold);min-width:1ch;text-align:center}
+  .pl.bump .n{animation:bump .6s}
+  @keyframes bump{40%{transform:scale(1.5);color:#fff}}
+  .hint{font-size:clamp(11px,1.6vh,17px);color:rgba(241,233,214,.32);letter-spacing:.04em;line-height:1.6;text-align:left}
 
-  .toast{position:fixed;top:12vh;left:50%;transform:translateX(-50%);background:#fff4d6;color:var(--ink);border-radius:24px;
-    padding:2vh 3vw;font-size:clamp(22px,4.6vh,56px);font-weight:900;box-shadow:0 10px 60px rgba(0,0,0,.6);z-index:9;animation:toast 3.4s forwards}
-  @keyframes toast{0%{opacity:0;transform:translate(-50%,-20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
-
-  .rank{display:flex;flex-direction:column;gap:1.2vh;min-width:min(60vw,800px)}
-  .rk{display:flex;justify-content:space-between;border:1.5px solid var(--line);border-radius:20px;padding:1.2vh 2vw;background:var(--card);font-size:clamp(20px,4vh,48px)}
-  .rk:first-child{background:linear-gradient(#f4d98a,#cf9f3d);color:var(--ink);font-weight:900}
-  .rew{font-size:clamp(16px,2.8vh,32px);opacity:.9;line-height:1.7}
+  .btn{font:inherit;font-size:clamp(16px,2.6vh,30px);letter-spacing:.25em;color:var(--gold);background:none;border:1px solid var(--gold);padding:1.6vh 3.5vw;cursor:pointer;transition:.25s;margin-top:5vh}
+  .btn:hover{background:var(--gold);color:var(--bg)}
+  .toast{position:fixed;top:10vh;left:50%;transform:translateX(-50%);border:1px solid var(--gold);background:rgba(9,9,12,.94);color:var(--ivory);
+    padding:2.2vh 3.5vw;font-family:"Frank Ruhl Libre",serif;font-size:clamp(22px,4.4vh,54px);z-index:9;animation:toast 3.6s forwards}
+  @keyframes toast{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}
+  .rank{width:min(60vw,760px)}
+  .rk{display:flex;justify-content:space-between;padding:1.6vh 0;border-top:1px solid var(--line);font-family:"Frank Ruhl Libre",serif;font-size:clamp(22px,4.2vh,50px)}
+  .rk:last-child{border-bottom:1px solid var(--line)}
+  .rk:first-child{color:var(--gold)}
+  .rew{margin-top:3vh;color:rgba(241,233,214,.55);font-size:clamp(14px,2.2vh,26px);line-height:1.8}
 </style>
 </head>
 <body>
 <div id="app"></div>
-
 <script>
-/* ============ הגדרות שאפשר לשנות ============ */
-const PLAYERS = ["אבא","אמא","אליהו","משה","מיכל","יעל"];          // מקשים 1–6
-const REWARDS = [                                                    // לפי מספר נקודות
-  {pts:3,  text:"☕ אייס קפה!"},
-  {pts:6,  text:"🎟️ שובר 20 ₪!"},
-  {pts:10, text:"💰 שובר 50 ₪!"}
-];
-const TYPES = {
-  share:"💬 שיתוף", guess:"🎯 נחשו", vote:"☝️ הצבעה – ספירה לשלוש",
-  challenge:"⚡ אתגר", dilemma:"🎭 דילמה – בוחרים צד!"
-};
+/* ===== הגדרות ===== */
+const PLAYERS = ["אבא","אמא","אליהו","משה","מיכל","יעל"];            // מקשים 1–6
+const REWARDS = [{pts:3,text:"אייס קפה ☕"},{pts:6,text:"שובר 20 ₪"},{pts:10,text:"שובר 50 ₪"}];
+const THINK_SECONDS = 30;                                            // מקש T – זמן מחשבה שקט
 
-/* ============ 50 השאלות ============ */
+/* ===== השאלות: 5 קטגוריות × 10 ===== */
 const CATS = [
- {name:"חלומות והעתיד", em:"🔮", desc:"מה נהיה בעוד שנים?", qs:[
-  {t:"share", q:"אם בעוד חמש שנים היו עושים עליך כתבה בעיתון – על מה היא הייתה?"},
-  {t:"share", who:"אליהו", q:"אתה בונה אפליקציה ללימוד דף יומי. איזה פיצ'ר אחד חייב להיות בה כדי שכולם יורידו?"},
-  {t:"guess", q:"נחשו: מתנה חלומית אחת לסיוון – פאה חדשה, טבעת יהלום או טיסה לקניות?", a:"סיוון חושפת! ואם צדקתם – נקודה 🎉"},
-  {t:"share", who:"אליהו", q:"קיבלת רישיון נהיגה מחר. לאן אתה נוסע ראשון – ומי במשפחה מעז לעלות איתך?"},
-  {t:"share", q:"קיבלתם מיליון שקל. חצי חייבים להשקיע, וחצי חייבים לבזבז תוך שבוע. מה עושים?"},
-  {t:"vote",  q:"מי במשפחה הכי יצליח להפוך רעיון אחד לעסק מצליח?"},
-  {t:"share", q:"אם אפשר לחיות שנה בעיר אחת בעולם – איזו עיר ולמה?"},
-  {t:"share", q:"מה המקצוע החלומי שלכם – ומה המקצוע שלא תבחרו בשום מצב?"},
-  {t:"share", q:"איזו מטרה תשימו לעצמכם עד חנוכה הבא – ואיך נדע שהצלחתם?"},
-  {t:"share", q:"מכתב לעצמכם בעוד עשר שנים: מה כתוב בו במשפט אחד?"}
+ {name:"חלומות והעתיד", ds:"מה היינו מעזים לרצות", qs:[
+  {q:"אם הייתם יודעים בוודאות שלא תיכשלו — איזה חלום הייתם מתחילים לרדוף אחריו מחר בבוקר?", f:"מה הדבר האחד שעוצר אתכם היום, אפילו כשאין סיכוי להיכשל?"},
+  {q:"תארו יום רגיל בעוד עשר שנים, מהרגע שאתם קמים ועד שאתם נרדמים.", f:"מה בו שונה מהיום — ומה נשאר אותו דבר, ואתם שמחים על כך?"},
+  {q:"בעוד חמש שנים עושים עליכם כתבה. איזו כותרת הייתם רוצים לראות — ואיזו כותרת הייתם מפחדים לראות?", f:"מה מפריד ביניהן?"},
+  {q:"מה הדבר שנראה לכם היום בלתי אפשרי, ובעוד עשר שנים יהיה מובן מאליו?", f:"מי יהיה הראשון לעשות אותו?"},
+  {q:"אפשר לבחור רק שלושה דברים שיהיו בחיים שלכם בעוד עשר שנים. מה הם?", f:"ומה הדבר הרביעי שהייתם מוותרים עליו בשביל השלושה?"},
+  {q:"קיבלתם חצי שנה פנויה ומיליון שקל, ואף אחד לא ישפוט. מה עושים?", f:"למה זה לא קורה בלי המיליון?"},
+  {q:"איזו מיומנות אחת הייתם רוצים לשלוט בה ברמה של מקצוענים?", f:"מה זה אומר עליכם שדווקא אותה בחרתם?"},
+  {q:"אם הייתם יכולים לשבת חמש דקות מול עצמכם בגיל 15 — מה הייתם אומרים לו?", f:"ומה הוא היה אומר לכם, היום?"},
+  {q:"מטרה אחת שהצבתם פעם לעצמכם והשגתם: מה למדתם על עצמכם בדרך?", f:"איך הייתם מעבירים את הכוח הזה למטרה הבאה?"},
+  {q:"אם הדבר היחיד שיקרה לכם בשנה הקרובה הוא מה שתבחרו — מה בוחרים?", f:"מה מהדבר הזה תלוי רק בכם, כבר מהיום?"}
  ]},
- {name:"דילמות", em:"🎭", desc:"בוחרים צד ומנמקים", qs:[
-  {t:"dilemma", q:"שבוע בלי טלפון ובלי וואטסאפ – או שבוע בלי קפה ובלי משקאות חמים?"},
-  {t:"dilemma", q:"ללון שוב על רצפת שדה התעופה כמו באיטליה – או לנהוג בעצמכם ברכב קטן בהרים?"},
-  {t:"dilemma", q:"לקום כל בוקר ב-5:00 בלי בעיה – או לישון עד 10:00 אבל לאחר לכל דבר?"},
-  {t:"dilemma", q:"יום קניות בלי תקציב, אבל כל קנייה מאושרת בהצבעה של כל המשפחה – או יום קניות עם 200 ₪ בלי אישורים?"},
-  {t:"dilemma", q:"לחלוק חדר עם האחות שנה שלמה – או חדר משלכם בלי מראה?"},
-  {t:"dilemma", who:"אליהו", q:"להסתפר היום כמו חייל – או לגדל רעמה של שנה שלמה?"},
-  {t:"dilemma", q:"ארוחת שבת מושלמת בלי אף מחמאה – או ארוחה פשוטה עם מחמאות מכולם?"},
-  {t:"dilemma", q:"להבין מה אומרים הארנבים רחמים ובלנקה – או להבין מה כל אחד במשפחה חושב עליכם באמת?"},
-  {t:"dilemma", q:"להיות הכי חכם בכיתה – או הכי מצחיק?"},
-  {t:"dilemma", q:"לדבר כל שפה בעולם – או לנגן על כל כלי נגינה?"}
+ {name:"דילמות מהחיים", ds:"אין תשובה נכונה, יש תשובה כנה", qs:[
+  {q:"מה חשוב יותר: שיכבדו אתכם, או שיאהבו אתכם? אפשר לבחור רק אחד.", f:"באיזה מצב בחיים התשובה שלכם הייתה הפוכה?"},
+  {q:"מה קשה יותר: להודות שטעיתם, או לסלוח למישהו שטעה כלפיכם?", f:"מה עוזר לכם לעשות את הצעד הזה?"},
+  {q:"חבר קרוב מבקש דעה כנה על החלטה גדולה שלו, ואתם יודעים שהאמת תכאב. מה עושים?", f:"אילו מילים תבחרו כדי שהוא ישמע ולא יתגונן?"},
+  {q:"מציעים לכם עבודה בשכר כפול, אבל עם הרבה פחות זמן לבית, ללימוד ולמשפחה. מה אתם עונים?", f:"מהו המחיר המקסימלי שתסכימו לשלם — ומי צריך להסכים איתכם?"},
+  {q:"מה עדיף: חיים מסודרים וצפויים, או חיים מלאי הפתעות?", f:"מתי הפתעה הייתה הדבר הכי טוב שקרה לכם?"},
+  {q:"אם הייתם יכולים למחוק החלטה אחת מהעבר — הייתם עושים זאת?", f:"מה הייתם מפסידים אם הייתם מוחקים אותה?"},
+  {q:"מה חשוב יותר: להיות צודקים, או שיהיה שלום בבית?", f:"מתי זה מתהפך?"},
+  {q:"מה עדיף: להיות מצוינים בדבר אחד, או טובים בהרבה דברים?", f:"איזו הקרבה דורשת כל דרך?"},
+  {q:"אתם רואים שאדם קרוב עומד לטעות, והוא לא ביקש עצה. מתערבים?", f:"איך מבדילים בין אכפתיות לבין לכפות את הדעה?"},
+  {q:"יש כפתור שמגלה תמיד מה אנשים חושבים עליכם באמת. לוחצים?", f:"ממי הייתם הכי חוששים לשמוע?"}
  ]},
- {name:"מצחיק וגילויים", em:"😂", desc:"הצבעות ואתגרים", qs:[
-  {t:"vote", q:"מי נשאר הכי הרבה זמן בחדר האמבטיה בבוקר?"},
-  {t:"vote", q:"מי מדבר עם הכי הרבה זרים ויוצא עם חבר חדש?"},
-  {t:"vote", q:"מי היה הבכיין הכי גדול כשהיה תינוק?", a:"משה! 👶😭 (תודו שידעתם)"},
-  {t:"vote", q:"מי לא ישרוד שבוע בלי קפה?"},
-  {t:"challenge", who:"אליהו", q:"מספר בדיחה אחת. המשפחה מדרגת מ-1 עד 10: כמה צחקו באמת? בונוס: מי בכלל הבין?"},
-  {t:"challenge", q:"פנטומימה: מציגים מנה מפורסמת של סיוון והשאר מנחשים – 30 שניות!"},
-  {t:"challenge", who:"משה", q:"30 שניות להסביר איך מכינים קפה מושלם עם קצף – בלי להגיד את המילה 'חלב'!"},
-  {t:"challenge", q:"חיקוי של אבא כשהוא מנסה לקום בבוקר – 30 שניות. מי מתנדב?"},
-  {t:"vote", q:"מי הכי מרוצה מעצמו מול המראה?", a:"ספוילר: סביר שהרוב הצביעו על אליהו 😉"},
-  {t:"challenge", q:"כל אחד אומר מחמאה מצחיקה לאדם שמימינו – בלי לצחוק!"}
+ {name:"מצחיק וגילויים", ds:"קלילות שחושפת הרבה", qs:[
+  {q:"קיבלתם מיליון שקל, אבל אסור לספר לאף אחד שנה שלמה. מה הדבר הראשון שאתם עושים?", f:"מי במשפחה הראשון שיחשוד, ובאיזה רמז?"},
+  {q:"מקבלים עוזר אישי לשנה, אבל הוא יכול לעשות רק סוג אחד של משימות. במה בוחרים?", f:"מה זה מגלה על מה שהכי מעמיס עליכם?"},
+  {q:"מחליפים חיים ליום אחד עם אחד מבני המשפחה. במי בוחרים, ומה הדבר הראשון שבודקים?", f:"מה אתם מצפים להבין שלא הבנתם עד היום?"},
+  {q:"אפשר למחוק הרגל אחד שלכם לנצח. איזה הרגל נעלם?", f:"ומי במשפחה יתגעגע אליו הכי הרבה?"},
+  {q:"אתם מקבלים כוח־על קטן וחסר תועלת. איזה כוח הכי מצחיק או הכי מועיל מבחינתכם?", f:"באיזו סיטואציה הוא פתאום יציל את היום?"},
+  {q:"שבוע בלי טלפון ובלי מסכים. מה עושים ביום הראשון, ומה מגלים ביום השלישי?", f:"ממה הכי קשה להתנתק — ומה זה אומר?"},
+  {q:"מה הדבר הכי מוזר שאתם טובים בו, ושכמעט אף אחד לא יודע?", f:"איך הייתם הופכים אותו למקצוע?"},
+  {q:"המשפחה שלנו הופכת לתוכנית ריאליטי. איזה שם נותנים לה, ומה התפקיד של כל אחד?", f:"מי הכי יתרעם על התפקיד שקיבל?"},
+  {q:"על מה אתם הכי בטוחים שאתם צודקים — ואף אחד במשפחה לא מסכים איתכם?", f:"מה היה צריך לקרות כדי שתשנו את דעתכם?"},
+  {q:"פותחים עסק מחר על כישרון קטן שיש לכם. מה העסק, ומי השותף הראשון שבוחרים?", f:"למה דווקא הוא?"}
  ]},
- {name:"מכירים אותנו?", em:"💛", desc:"נחשו – והתשובה אחרי", qs:[
-  {t:"guess", q:"איך קוראים לשני ארנבי הפרווה של יעל?", a:"רחמים ובלנקה 🐇"},
-  {t:"guess", q:"באיזו ישיבה לומד משה?", a:"ישיבת חברון"},
-  {t:"guess", q:"איזו אפליקציה אליהו חולם לפתח?", a:"אפליקציה ללימוד דף יומי 📱"},
-  {t:"guess", q:"איזה מספר סיפורים יעל לא מפסיקה לשמוע?", a:"דוד החקיין 🎧"},
-  {t:"guess", q:"כמה חברות יש בקבוצה של מיכל?", a:"12! 👯"},
-  {t:"guess", q:"איזו חברה של יעל אליהו הכי לא סובל?", a:"איילה 😅"},
-  {t:"guess", q:"באיזה מקום עברנו שבת אינסופית אצל חב\"ד?", a:"באיטליה, אחרי לילה על רצפת שדה התעופה ✈️"},
-  {t:"guess", q:"אחרי פראג – לאן המשכנו, ומה עשינו שם?", a:"וינה – פארק שעשועים 🎢 ואחר כך האלפים ⛰️"},
-  {t:"guess", q:"איפה סיוון עובדת, ומי לדעתה הבעלים של המקום?", a:"במשרד עורכי דין – והיא בטוחה שהיא הבעלים 😉"},
-  {t:"guess", q:"מה יש לו למשה בישיבה שאף אחד אחר לא מעז לגעת בו?", a:"מכונת קפה ומקציף חלב ☕"}
+ {name:"מבפנים", ds:"להכיר את עצמנו", qs:[
+  {q:"מתי בפעם האחרונה הרגשתם גאווה אמיתית על עצמכם?", f:"מי ידע על זה?"},
+  {q:"איזו תכונה שלכם אחרים רואים כחוזק, ואתם יודעים שבסתר היא גם קושי?", f:"מתי היא עובדת נגדכם?"},
+  {q:"מה אתם עושים כדי שאחרים לא יראו שאתם מתקשים?", f:"מה קורה כשמישהו בכל זאת רואה?"},
+  {q:"מה הדבר שהכי קשה לכם לבקש — מהורים, מילדים, מחברים?", f:"ממה אתם מפחדים שיקרה אם תבקשו?"},
+  {q:"מתי אתם מרגישים הכי הכי אתם — איפה, עם מי, ובאיזו פעילות?", f:"כמה זמן בשבוע אתם שם?"},
+  {q:"איזה משפט אחד הייתם רוצים שילווה אתכם כל החיים?", f:"מי היה צריך לשמוע אותו עכשיו?"},
+  {q:"מה אתם מצטיינים בללמד אחרים — ועדיין לא למדתם בעצמכם?", f:"מה הצעד הראשון להתחיל ליישם?"},
+  {q:"איזו מטרה השגתם בגלל עקשנות, ואיזה דבר הפסדתם בגללה?", f:"איך מבדילים בין התמדה לעקשנות?"},
+  {q:"מתי בפעם האחרונה מישהו אמר לכם משהו קשה, והוא צדק?", f:"מה עשיתם עם זה?"},
+  {q:"איזו מנוחה אתם מרשים לעצמכם — ומה היה משתנה אם הייתם לוקחים יותר?", f:"מה הקול הפנימי שאומר 'אין זמן'?"}
  ]},
- {name:"גשרים", em:"🌉", desc:"רגעים של חום", qs:[
-  {t:"share", q:"פנו לאדם שיושב לידכם ואמרו משפט אחד: מה אתם מעריכים בו."},
-  {t:"share", who:"לסיוון", q:"מה דבר קטן אחד שכל אחד יכול לעשות השבוע כדי שתרגישי מוערכת? כל אחד מציע!"},
-  {t:"share", q:"ילדים: מה לימד אתכם אבא ושתרצו להעביר הלאה? אבא: במה אתה גאה בכל אחד מהם?"},
-  {t:"share", who:"אליהו ומשה", q:"מה הדבר הכי מעניין שלמדתם יחד בחברותא?"},
-  {t:"share", who:"מיכל ויעל", q:"על מה אתן מוכנות לוותר בבוקר כדי שיהיה שלום על האמבטיה והחדר?"},
-  {t:"share", who:"יעל", q:"סיפור שישי בערב עם אבא: איזה סיפור הכי זכור לך? ומי מספר סיפור משלו הערב?"},
-  {t:"share", q:"פראג, וינה, האלפים, איטליה: איזה רגע משפחתי נחרת בכם הכי חזק?"},
-  {t:"share", q:"דבר אחד שמישהו עשה בשבוע האחרון ולא קיבל עליו תודה. עכשיו אומרים!"},
-  {t:"share", q:"מה הייתם רוצים שנעשה יותר ביחד כמשפחה – ארוחה, טיול או משחק?"},
-  {t:"share", q:"משאלה אחת למשפחה לשנה הקרובה – וכל אחד מברך את זה שאחריו."}
+ {name:"בינינו", ds:"אלה שאנחנו הכי אוהבים", qs:[
+  {q:"מה הדבר הקטן ביותר שמישהו בבית עושה בשבילכם, ושכמעט אף פעם לא אומרים עליו תודה?", f:"אמרו לו תודה עכשיו."},
+  {q:"מה דבר אחד הייתם רוצים שבני המשפחה יידעו עליכם, ועוד לא סיפרתם?", f:"מה מונע מכם לספר?"},
+  {q:"איזה רגע קטן, לא בטיול גדול, הייתם שמחים לחזור אליו עם המשפחה?", f:"מה היה בו שהפך אותו לאוצר?"},
+  {q:"איזה משפט הייתם הכי רוצים לשמוע מבן משפחה, ולא שמעתם הרבה זמן?", f:"אפשר לבקש מישהו לומר אותו, כאן ועכשיו."},
+  {q:"מה למדתם מאחד מבני המשפחה, ואתם משתמשים בו גם בלי לשים לב?", f:"האם הוא יודע על כך?"},
+  {q:"מה ההבדל בינכם לבין אח או אחות, שהפך עם השנים ליתרון?", f:"מה הוא יכול ללמוד מכם, ומה אתם ממנו?"},
+  {q:"כשיש מחלוקת בבית, מה אתם באמת צריכים באותו רגע: להישמע, להיות צודקים, או שיעזבו אתכם בשקט?", f:"איך מי שלידכם יכול לדעת מה אתם צריכים?"},
+  {q:"איך אפשר להעיר למי שאוהבים על טעות, כך שישמע ולא יתגונן?", f:"נסו לנסח עכשיו משפט אחד שמתאים לכך."},
+  {q:"איזו מתנה אחת אי אפשר לקנות בכסף, ושהייתם נותנים למשפחה?", f:"מי מכם כבר נותן אותה?"},
+  {q:"משאלה אחת למשפחה לשנה הקרובה. וכל אחד מברך את זה שאחריו.", f:"אור קטן שנדליק יחד: מה הדבר שנעשה השבוע?"}
  ]}
 ];
 
-/* ============ מצב ============ */
-const $ = s => document.querySelector(s);
-let st = {screen:"title", cat:0, i:0, rev:false, done:{}};
-let scores; try{ scores = JSON.parse(localStorage.getItem("trivia_scores")||"null"); }catch(e){}
-scores = scores || PLAYERS.map(()=>0);
-const save = () => { try{ localStorage.setItem("trivia_scores", JSON.stringify(scores)); }catch(e){} };
+/* ===== לוגיקה ===== */
+const $=s=>document.querySelector(s);
+let st={screen:"title",cat:0,i:0,fu:false,done:{}};
+let scores;try{scores=JSON.parse(localStorage.getItem("trivia_scores2")||"null");}catch(e){}
+scores=scores||PLAYERS.map(()=>0);
+const save=()=>{try{localStorage.setItem("trivia_scores2",JSON.stringify(scores));}catch(e){}};
+const pad=n=>String(n).padStart(2,"0");
 
-function scoresHTML(){
-  return `<div class="scores">`+PLAYERS.map((p,i)=>
-    `<div class="pl" data-p="${i}" title="לחיצה = נקודה"><b>${i+1}</b>${p}<span class="n">${scores[i]}</span></div>`).join("")+`</div>`;
-}
-function bottom(hint){
-  return `<div class="bottom">${scoresHTML()}<div class="hint">${hint}</div></div>`;
-}
-const HINT_Q = "רווח / ← : הבא · → : הקודם · R: תשובה<br>1–6: נקודה · Shift+1–6: להוריד · M: תפריט · F: מסך מלא";
+function scoresHTML(){return `<div class="scores">`+PLAYERS.map((p,i)=>`<div class="pl" data-p="${i}">${p}<span class="n">${scores[i]}</span></div>`).join("")+`</div>`;}
+const HINT_Q="רווח / ←  הבא  ·  →  הקודם  ·  D שאלת המשך  ·  T זמן מחשבה<br>1–6 נקודה (Shift להוריד)  ·  M תפריט  ·  F מסך מלא";
+const bottom=h=>`<div class="bottom">${scoresHTML()}<div class="hint">${h}</div></div>`;
 
-function menorah(){
-  let h='<div class="menorah">';
-  for(let i=0;i<9;i++) h+=`<div class="candle ${i===4?'shamash':''}"></div>`;
-  return h+'</div>';
-}
+const MENORAH=`<svg class="menorah" viewBox="0 0 400 170" fill="none" stroke="#c9a45c" stroke-width="1.4" stroke-linecap="round">
+ <path d="M40 40 V92 Q40 118 100 118 H200 H300 Q360 118 360 92 V40 M80 52 V92 Q80 110 120 110 H200 H280 Q320 110 320 92 V52 M120 64 V100 Q120 106 160 106 H200 H240 Q280 106 280 100 V64 M160 76 V102 H240 V76 M200 40 V118 M200 118 V150 M150 150 H250"/>
+ ${[40,80,120,160,200,240,280,320,360].map((x,i)=>{const y=i===4?30:(i<4?44:44);return `<path d="M${x} ${y+4} v-8" stroke-width="2.2"/><ellipse class="flame" style="animation-delay:${(i*.27)%1.6}s" cx="${x}" cy="${y-14}" rx="4" ry="8" fill="#e7c981" stroke="none"/>`}).join("")}
+</svg>`;
 
 function render(){
-  const app = $("#app");
+  const app=$("#app");
   if(st.screen==="title"){
-    app.innerHTML = `<div class="main">
-      ${menorah()}
-      <h1 class="title">טריוויה משפחתית</h1>
-      <div class="sub">ערב חנוכה משפחתי · שאלות, צחוקים ופרסים קטנים</div>
-      <button class="btn" id="start">מתחילים ✨</button>
-      <div class="go">5 קטגוריות · 10 שאלות בכל אחת · נקודות ופרסים קטנים</div>
-    </div>${bottom(HINT_Q)}`;
-    $("#start").onclick=()=>go("menu");
+    app.innerHTML=`<div class="main fade">${MENORAH}
+      <h1 class="serif">ערב של שאלות</h1><div class="rule"></div>
+      <div class="sub">חנוכה · משפחה</div>
+      <button class="btn" id="go">להתחיל</button></div>${bottom(HINT_Q)}`;
+    $("#go").onclick=()=>go("menu");
   }
   else if(st.screen==="menu"){
-    app.innerHTML = `<div class="top"><span class="chip">🕎 בחרו קטגוריה</span><span class="chip">מקשים 1–5</span></div>
-      <div class="main"><div class="menu">`+
-      CATS.map((c,i)=>`<div class="cat" data-c="${i}"><div class="em">${c.em}</div><div class="nm">${c.name}</div>
-        <div class="ds">${c.desc}</div>${st.done[i]?'<div class="dn">✔ הושלמה</div>':''}<div class="k">${i+1}</div></div>`).join("")+
-      `<div class="cat" data-c="end"><div class="em">🏆</div><div class="nm">סיכום ופרסים</div><div class="ds">מי ניצח?</div><div class="k">0</div></div>
-      </div></div>${bottom("ללחוץ על קטגוריה או על המספר שלה · F: מסך מלא")}`;
+    app.innerHTML=`<div class="top"><span>בחרו קטגוריה</span><span></span></div>
+     <div class="main fade"><div class="list">`+CATS.map((c,i)=>`<div class="row" data-c="${i}"><span class="no">${pad(i+1)}</span><span class="nm">${c.name}</span><span class="ds">${c.ds}</span>${st.done[i]?'<span class="dn"></span>':'<span style="width:9px"></span>'}</div>`).join("")+
+     `<div class="row" data-c="end"><span class="no">—</span><span class="nm">סיכום ופרסים</span><span class="ds">0</span><span style="width:9px"></span></div></div></div>${bottom("1–5 לבחירת קטגוריה  ·  F מסך מלא")}`;
   }
   else if(st.screen==="q"){
-    const c=CATS[st.cat], q=c.qs[st.i];
-    app.innerHTML = `<div class="top"><span class="chip">${c.em} ${c.name}</span><span class="chip" dir="ltr">${st.i+1} / ${c.qs.length}</span></div>
-      <div class="main"><div class="qcard">
-        <div class="badge">${TYPES[q.t]}</div>
-        ${q.who?`<div class="who">${q.who}</div>`:''}
-        <div class="qtext">${q.q}</div>
-        ${q.a?(st.rev?`<div class="answer">${q.a}</div>`:`<div class="go">לחצו R לחשיפת התשובה</div>`):''}
-      </div></div>${bottom(HINT_Q)}`;
+    const c=CATS[st.cat],q=c.qs[st.i];
+    app.innerHTML=`<div class="top"><span>${pad(st.cat+1)} · ${c.name}</span>
+      <div class="seg">${c.qs.map((_,k)=>`<i class="${k<st.i?'on':k===st.i?'cur':''}"></i>`).join("")}</div>
+      <span dir="ltr">${pad(st.i+1)} / ${c.qs.length}</span></div>
+     <div class="main fade" key="${st.cat}-${st.i}"><div class="q">${q.q}</div>${st.fu?`<div class="fu"><small>שאלת המשך</small>${q.f}</div>`:''}</div>
+     <div class="timer" id="timer"><b></b></div>${bottom(HINT_Q)}`;
   }
   else if(st.screen==="catdone"){
-    const c=CATS[st.cat];
-    app.innerHTML = `<div class="main"><div class="menorah">${'<div class="candle"></div>'.repeat(5)}</div>
-      <h1 class="title" style="font-size:clamp(36px,9vh,110px)">סיימתם: ${c.name} ${c.em}</h1>
-      <div class="sub">כל הכבוד! הנה הניקוד עד עכשיו</div>
-      <button class="btn" id="back">חזרה לתפריט</button></div>${bottom(HINT_Q)}`;
-    $("#back").onclick=()=>go("menu");
+    app.innerHTML=`<div class="main fade"><div class="sub">סיימתם</div><div class="rule"></div><h1 class="serif" style="font-size:clamp(40px,10vh,120px)">${CATS[st.cat].name}</h1>
+      <button class="btn" id="b">חזרה לתפריט</button></div>${bottom(HINT_Q)}`;
+    $("#b").onclick=()=>go("menu");
   }
   else if(st.screen==="end"){
-    const order = PLAYERS.map((p,i)=>({p,s:scores[i]})).sort((a,b)=>b.s-a.s);
-    app.innerHTML = `<div class="main">
-      <h1 class="title" style="font-size:clamp(40px,10vh,120px)">🏆 סיכום</h1>
-      <div class="rank">${order.map((o,i)=>`<div class="rk"><span>${i===0?'👑 ':''}${o.p}</span><span>${o.s}</span></div>`).join("")}</div>
-      <div class="rew">${REWARDS.map(r=>`${r.text} – מ-${r.pts} נקודות`).join(" · ")}</div>
-      <button class="btn ghost" id="back">חזרה לתפריט</button></div>${bottom("R: איפוס ניקוד (Shift+R)")}`;
-    $("#back").onclick=()=>go("menu");
+    const o=PLAYERS.map((p,i)=>({p,s:scores[i]})).sort((a,b)=>b.s-a.s);
+    app.innerHTML=`<div class="main fade"><div class="sub">סיכום</div><div class="rule"></div>
+      <div class="rank">${o.map(x=>`<div class="rk"><span>${x.p}</span><span>${x.s}</span></div>`).join("")}</div>
+      <div class="rew">${REWARDS.map(r=>`${r.text} — מ-${r.pts} נקודות`).join("  ·  ")}</div>
+      <button class="btn" id="b">חזרה לתפריט</button></div>${bottom("Shift+R איפוס ניקוד")}`;
+    $("#b").onclick=()=>go("menu");
   }
-  document.querySelectorAll(".cat").forEach(el=>el.onclick=()=>{
-    const v=el.dataset.c; v==="end"?go("end"):openCat(+v);});
+  document.querySelectorAll(".row").forEach(el=>el.onclick=()=>{const v=el.dataset.c;v==="end"?go("end"):openCat(+v);});
   document.querySelectorAll(".pl").forEach(el=>el.onclick=()=>addPoint(+el.dataset.p,1));
 }
-
-function go(s){st.screen=s;render();}
-function openCat(c){st.cat=c;st.i=0;st.rev=false;st.screen="q";render();}
+const go=s=>{st.screen=s;render();};
+const openCat=c=>{st.cat=c;st.i=0;st.fu=false;st.screen="q";render();};
 function next(){
-  if(st.screen==="title") return go("menu");
+  if(st.screen==="title")return go("menu");
   if(st.screen==="q"){
-    if(st.i<CATS[st.cat].qs.length-1){st.i++;st.rev=false;render();}
+    if(st.i<CATS[st.cat].qs.length-1){st.i++;st.fu=false;render();}
     else{st.done[st.cat]=true;go("catdone");}
-  } else if(st.screen==="catdone") go("menu");
+  }else if(st.screen==="catdone")go("menu");
 }
-function prev(){
-  if(st.screen==="q"&&st.i>0){st.i--;st.rev=false;render();}
-  else if(st.screen==="q") go("menu");
+function prev(){ if(st.screen==="q"){ if(st.i>0){st.i--;st.fu=false;render();} else go("menu"); } }
+function startTimer(){
+  const t=$("#timer");if(!t)return;
+  t.classList.remove("run");void t.offsetWidth;
+  t.style.setProperty("--d",THINK_SECONDS+"s");t.classList.add("run");
 }
-function toast(msg){
-  const t=document.createElement("div");t.className="toast";t.textContent=msg;
-  document.body.appendChild(t);setTimeout(()=>t.remove(),3500);
-}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3700);}
 function addPoint(i,d){
-  const before=scores[i];
-  scores[i]=Math.max(0,scores[i]+d);save();
+  const b=scores[i];scores[i]=Math.max(0,b+d);save();
   const n=document.querySelectorAll(".pl")[i];
   if(n){n.querySelector(".n").textContent=scores[i];n.classList.remove("bump");void n.offsetWidth;n.classList.add("bump");}
-  if(d>0) REWARDS.forEach(r=>{ if(before<r.pts&&scores[i]>=r.pts) toast(`🎉 ${PLAYERS[i]} זכה/תה ב${r.text}`); });
+  if(d>0)REWARDS.forEach(r=>{if(b<r.pts&&scores[i]>=r.pts)toast(`${PLAYERS[i]} — ${r.text}`);});
 }
-
 document.addEventListener("keydown",e=>{
   const k=e.key;
-  if(k==="f"||k==="F"||k==="כ"){ try{ (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{}); }catch(err){} return;}
-  if(st.screen==="menu"){
-    if(/^[1-5]$/.test(k)) return openCat(+k-1);
-    if(k==="0") return go("end");
-  }
-  if(st.screen==="end" && e.shiftKey && (k==="R"||k==="r")){ scores=PLAYERS.map(()=>0);save();return render(); }
+  if(k==="f"||k==="F"||k==="כ"){try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});}catch(x){}return;}
+  if(st.screen==="menu"){if(/^[1-5]$/.test(k))return openCat(+k-1);if(k==="0")return go("end");}
+  if(st.screen==="end"&&e.shiftKey&&(k==="R"||k==="r")){scores=PLAYERS.map(()=>0);save();return render();}
   if(k===" "||k==="Enter"||k==="ArrowLeft"||k==="PageDown"){e.preventDefault();return next();}
   if(k==="ArrowRight"||k==="Backspace"||k==="PageUp"){e.preventDefault();return prev();}
-  if(k==="r"||k==="R"||k==="ר"){ if(st.screen==="q"){st.rev=!st.rev;render();} return;}
-  if(k==="m"||k==="M"||k==="צ"){return go("menu");}
-  // ניקוד: 1-6 (Shift = להוריד)
-  const m = e.code && e.code.match(/^(Digit|Numpad)([1-6])$/);
-  if(m && st.screen!=="menu") addPoint(+m[2]-1, e.shiftKey?-1:1);
+  if((k==="d"||k==="D"||k==="ג")&&st.screen==="q"){st.fu=!st.fu;render();return;}
+  if((k==="t"||k==="T"||k==="א")&&st.screen==="q"){startTimer();return;}
+  if(k==="m"||k==="M"||k==="צ")return go("menu");
+  const m=e.code&&e.code.match(/^(Digit|Numpad)([1-6])$/);
+  if(m&&st.screen!=="menu")addPoint(+m[2]-1,e.shiftKey?-1:1);
 });
-
 render();
 </script>
 </body>
