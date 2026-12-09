@@ -1,6 +1,12 @@
-1. Copia aqui las fotos (jpg, png, webp) y videos cortos (mp4, webm).
-2. (Opcional) Abre titulos.txt y escribe un titulo para cada foto, o para dos fotos juntas con +.
-   Cada titulo aparece primero solo en pantalla, y despues la foto.
-3. Doble clic en generar-lista.bat (esta en la carpeta de arriba).
-4. Abre index.html con Chrome. Aparece la categoria "זכרונות" en el menu.
-Teclas: V = reproducir/pausar video.
+EL NOMBRE DEL ARCHIVO ES EL TITULO que aparece solo en pantalla antes de la foto.
+
+  Italia 1.jpg + Italia 2.jpg      ->  titulo "Italia", las dos fotos juntas
+  הלילה בשדה התעופה 1.jpg          ->  titulo "הלילה בשדה התעופה"
+  Praga.jpg                        ->  titulo "Praga", una foto
+  FXRU9530.JPG  (nombre de camara) ->  sin titulo (entra al sorteo)
+
+Para ordenar: pon un numero al inicio:  01 - Italia 1.jpg   02 - Praga.jpg
+No uses en los nombres: ? : " / \ * < > |
+
+Despues: doble clic en generar-lista.bat y abre index.html con Chrome.
+(Opcional: titulos.txt para titulos escritos a mano.)  Teclas: V = reproducir/pausar video.
