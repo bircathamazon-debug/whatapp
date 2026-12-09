@@ -8,15 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Heebo:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
-  :root{--gold:#c9a45c;--gold-d:#8a6f3b;--ivory:#f1e9d6;--bg:#09090c;--line:rgba(201,164,92,.35)}
+  :root{--gold:#dcb66e;--gold-d:#9a7a3c;--ivory:#fff6e4;--bg:#050b22;--line:rgba(220,182,110,.4)}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;overflow:hidden}
-  body{background:var(--bg);color:var(--ivory);font-family:"Heebo","Assistant","Arial Hebrew",Arial,sans-serif;font-weight:300}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;
-    background:radial-gradient(ellipse 70% 55% at 50% 118%,rgba(201,164,92,.20),transparent 70%),
-               radial-gradient(ellipse 60% 40% at 50% -10%,rgba(60,70,130,.18),transparent 70%)}
+  body{background:radial-gradient(ellipse 90% 80% at 50% 25%,#17306a 0%,#0c1c47 42%,#050b22 100%);color:var(--ivory);font-family:"Heebo","Assistant","Arial Hebrew",Arial,sans-serif;font-weight:300}
+  .bokeh{position:fixed;inset:0;pointer-events:none;filter:blur(7px) saturate(1.8) brightness(1.5);animation:tw 9s ease-in-out infinite alternate;background:radial-gradient(circle at 7% 18%,rgba(255,196,105,.38) 0 34px,transparent 36px),radial-gradient(circle at 12% 62%,rgba(255,196,105,.22) 0 58px,transparent 60px),radial-gradient(circle at 4% 88%,rgba(255,196,105,.30) 0 44px,transparent 46px),radial-gradient(circle at 93% 14%,rgba(255,196,105,.30) 0 48px,transparent 50px),radial-gradient(circle at 90% 52%,rgba(255,196,105,.18) 0 70px,transparent 72px),radial-gradient(circle at 96% 84%,rgba(255,196,105,.34) 0 36px,transparent 38px),radial-gradient(circle at 70% 8%,rgba(255,196,105,.20) 0 26px,transparent 28px),radial-gradient(circle at 28% 6%,rgba(255,196,105,.16) 0 40px,transparent 42px),radial-gradient(ellipse 60% 22% at 50% 112%,rgba(255,176,80,.34),transparent 70%)}
+  @keyframes tw{from{opacity:.72}to{opacity:1}}
+  .frame{position:fixed;inset:2.4vh 2vw;border:1px solid rgba(255,246,228,.7);pointer-events:none}
   .serif{font-family:"Frank Ruhl Libre","David Libre","David","Times New Roman",serif}
-  #app{position:relative;height:100%;display:flex;flex-direction:column;padding:3.2vh 5vw 2.4vh}
+  #app{position:relative;height:100%;display:flex;flex-direction:column;padding:5.4vh 7vw 4.4vh}
   .fade{animation:fade .6s ease both}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -34,6 +34,7 @@
   .flame{animation:fl 2.4s ease-in-out infinite alternate;transform-origin:center bottom;transform-box:fill-box}
   @keyframes fl{from{opacity:.75;transform:scale(1)}to{opacity:1;transform:scale(1.15,1.25)}}
   h1{font-weight:300;font-size:clamp(46px,12vh,150px);letter-spacing:.02em;line-height:1.1}
+  .lead{margin-top:2.2vh;font-size:clamp(15px,2.4vh,28px);color:rgba(255,246,228,.7);font-family:"Frank Ruhl Libre",serif;letter-spacing:.06em}
   .rule{width:90px;height:1px;background:var(--gold);margin:3.5vh auto}
   .sub{font-size:clamp(16px,2.8vh,32px);color:var(--gold);letter-spacing:.3em}
 
@@ -57,7 +58,7 @@
   .ch.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
   .fu{margin-top:5vh;font-size:clamp(20px,3.6vh,46px);color:var(--gold);font-weight:300;max-width:min(70vw,1200px);line-height:1.5;border-top:1px solid var(--line);padding-top:3vh;animation:fade .6s both}
   .fu small{display:block;letter-spacing:.3em;font-size:.5em;margin-bottom:1vh;opacity:.7}
-  .timer{position:absolute;left:5vw;right:5vw;bottom:11.5vh;height:1px;background:rgba(201,164,92,.15)}
+  .timer{position:absolute;left:7vw;right:7vw;bottom:11.5vh;height:1px;background:rgba(201,164,92,.15)}
   .timer b{position:absolute;right:0;top:0;height:1px;background:var(--gold);width:100%}
   .timer.run b{animation:tm var(--d) linear forwards}
   @keyframes tm{to{width:0}}
@@ -85,6 +86,7 @@
 </style>
 </head>
 <body>
+<div class="bokeh"></div><div class="frame"></div>
 <div id="app"></div>
 <script>
 /* ===== הגדרות ===== */
@@ -306,17 +308,14 @@ function scoresHTML(){return `<div class="scores">`+PLAYERS.map((p,i)=>`<div cla
 const HINT_Q="רווח / ←  הבא  ·  →  הקודם  ·  D שאלת המשך  ·  P גרסה אישית  ·  T זמן מחשבה<br>1–6 נקודה (Shift להוריד)  ·  M תפריט  ·  F מסך מלא";
 const bottom=h=>`<div class="bottom">${scoresHTML()}<div class="hint">${h}</div></div>`;
 
-const MENORAH=`<svg class="menorah" viewBox="0 0 400 170" fill="none" stroke="#c9a45c" stroke-width="1.4" stroke-linecap="round">
- <path d="M40 40 V92 Q40 118 100 118 H200 H300 Q360 118 360 92 V40 M80 52 V92 Q80 110 120 110 H200 H280 Q320 110 320 92 V52 M120 64 V100 Q120 106 160 106 H200 H240 Q280 106 280 100 V64 M160 76 V102 H240 V76 M200 40 V118 M200 118 V150 M150 150 H250"/>
- ${[40,80,120,160,200,240,280,320,360].map((x,i)=>{const y=i===4?30:(i<4?44:44);return `<path d="M${x} ${y+4} v-8" stroke-width="2.2"/><ellipse class="flame" style="animation-delay:${(i*.27)%1.6}s" cx="${x}" cy="${y-14}" rx="4" ry="8" fill="#e7c981" stroke="none"/>`}).join("")}
-</svg>`;
+const MENORAH=`<svg class="menorah" viewBox="0 0 400 225" fill="none" stroke="#dcb66e" stroke-width="3.2" stroke-linecap="round"><defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc9c"/><stop offset="1" stop-color="#a97f35"/></linearGradient><radialGradient id="fl" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#ffd877"/><stop offset="1" stop-color="#ff9a2e"/></radialGradient><filter id="gl" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M200 150 Q40 150 40 94"/><path d="M200 150 Q360 150 360 94"/><path d="M200 140 Q80 140 80 94"/><path d="M200 140 Q320 140 320 94"/><path d="M200 130 Q120 130 120 94"/><path d="M200 130 Q280 130 280 94"/><path d="M200 120 Q160 120 160 94"/><path d="M200 120 Q240 120 240 94"/><path d="M200 72 V192"/><path d="M148 208 Q200 176 252 208 Z" fill="url(#gd)" stroke="none"/><path d="M136 210 H264" stroke-width="4"/><path d="M30 80 L50 80 L47 94 L33 94 Z" fill="url(#gd)" stroke="none"/><circle cx="40" cy="66" r="15" fill="#ffb347" opacity=".38" filter="url(#gl)" stroke="none"/><ellipse class="flame" style="animation-delay:0.00s" cx="40" cy="66" rx="4.6" ry="9.5" fill="url(#fl)" stroke="none"/><path d="M350 80 L370 80 L367 94 L353 94 Z" fill="url(#gd)" stroke="none"/><circle cx="360" cy="66" r="15" fill="#ffb347" opacity=".38" filter="url(#gl)" stroke="none"/><ellipse class="flame" style="animation-delay:0.31s" cx="360" cy="66" rx="4.6" ry="9.5" fill="url(#fl)" stroke="none"/><path d="M70 80 L90 80 L87 94 L73 94 Z" fill="url(#gd)" stroke="none"/><circle cx="80" cy="66" r="15" fill="#ffb347" opacity=".38" filter="url(#gl)" stroke="none"/><ellipse class="flame" style="animation-delay:0.62s" cx="80" cy="66" rx="4.6" ry="9.5" fill="url(#fl)" stroke="none"/><path d="M310 80 L330 80 L327 94 L313 94 Z" fill="url(#gd)" stroke="none"/><circle cx="320" cy="66" r="15" fill="#ffb347" opacity=".38" filter="url(#gl)" stroke="none"/><ellipse class="flame" style="animation-delay:0.93s" cx="320" cy="66" rx="4.6" ry="9.5" fill="url(#fl)" stroke="none"/><path d="M110 80 L130 80 L127 94 L113 94 Z" fill="url(#gd)" stroke="none"/><circle cx="120" cy="66" r="15" fill="#ffb347" opacity=".38" filter="url(#gl)" stroke="none"/><ellipse class="flame" style="animation-delay:1.24s" cx="120" cy="66" rx="4.6" ry="9.5" fill="url(#fl)" stroke="none"/><path d="M270 80 L290 80 L287 94 L273 94 Z" fill="url(#gd)" stroke="none"/><circle cx="280" cy="66" r="15" fill="#ffb347" opacity=".38" filter="url(#gl)" stroke="none"/><ellipse class="flame" style="animation-delay:1.55s" cx="280" cy="66" rx="4.6" ry="9.5" fill="url(#fl)" stroke="none"/><path d="M150 80 L170 80 L167 94 L153 94 Z" fill="url(#gd)" stroke="none"/><circle cx="160" cy="66" r="15" fill="#ffb347" opacity=".38" filter="url(#gl)" stroke="none"/><ellipse class="flame" style="animation-delay:0.16s" cx="160" cy="66" rx="4.6" ry="9.5" fill="url(#fl)" stroke="none"/><path d="M230 80 L250 80 L247 94 L233 94 Z" fill="url(#gd)" stroke="none"/><circle cx="240" cy="66" r="15" fill="#ffb347" opacity=".38" filter="url(#gl)" stroke="none"/><ellipse class="flame" style="animation-delay:0.47s" cx="240" cy="66" rx="4.6" ry="9.5" fill="url(#fl)" stroke="none"/><path d="M190 58 L210 58 L207 72 L193 72 Z" fill="url(#gd)" stroke="none"/><circle cx="200" cy="44" r="15" fill="#ffb347" opacity=".38" filter="url(#gl)" stroke="none"/><ellipse class="flame" style="animation-delay:0.78s" cx="200" cy="44" rx="4.6" ry="9.5" fill="url(#fl)" stroke="none"/></svg>`;
 
 function render(){
   const app=$("#app");
   if(st.screen==="title"){
     app.innerHTML=`<div class="main fade">${MENORAH}
       <h1 class="serif">ערב של שאלות</h1><div class="rule"></div>
-      <div class="sub">חנוכה · משפחה</div>
+      <div class="sub">חג אורים שמח</div><div class="lead">שהאור ימלא את הבית ואת השיחה</div>
       <button class="btn" id="go">להתחיל</button></div>${bottom(HINT_Q)}`;
     $("#go").onclick=()=>go("menu");
   }
