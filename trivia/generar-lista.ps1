@@ -1,5 +1,6 @@
 # Genera fotos\fotos.js a partir de la carpeta "fotos" y (opcional) fotos\titulos.txt
 # Formato de cada linea de titulos.txt:   foto1.jpg [+ foto2.jpg] | titulo | pregunta (opcional)
+$limit = 20   # cuantas fotos se usan por partida (las que tienen titulo siempre entran; el resto se sortea)
 $dir = Join-Path $PSScriptRoot 'fotos'
 $files = Get-ChildItem -LiteralPath $dir -File |
   Where-Object { $_.Extension -match '^\.(jpe?g|png|webp|gif|mp4|webm)$' } | Sort-Object Name
@@ -24,6 +25,6 @@ foreach ($f in $files) {
   }
 }
 $lines = foreach ($it in $items) { '  ' + (ConvertTo-Json -Compress -InputObject $it) }
-$text = "window.PHOTOS = [`n" + ($lines -join ",`n") + "`n];`n"
+$text = "window.PHOTO_LIMIT = $limit;`nwindow.PHOTOS = [`n" + ($lines -join ",`n") + "`n];`n"
 [System.IO.File]::WriteAllText((Join-Path $dir 'fotos.js'), $text, (New-Object System.Text.UTF8Encoding($false)))
 Write-Host ("Listo: " + $items.Count + " diapositivas de recuerdos en fotos\fotos.js")

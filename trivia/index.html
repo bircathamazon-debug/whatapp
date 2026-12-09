@@ -318,7 +318,12 @@ const PHOTO_PROMPTS=[
 ];
 if(window.PHOTOS&&window.PHOTOS.length){
   const qs=[];
-  window.PHOTOS.forEach((ph,i)=>{
+  /* si hay muchas fotos: se muestran todas las que tienen título y se completan con fotos al azar hasta PHOTO_LIMIT (F5 = otro sorteo) */
+  const titled=window.PHOTOS.filter(x=>x.title), plain=window.PHOTOS.filter(x=>!x.title);
+  for(let k=plain.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[plain[k],plain[r]]=[plain[r],plain[k]];}
+  const lim=window.PHOTO_LIMIT||20;
+  const chosen=[...titled,...plain.slice(0,Math.max(0,lim-titled.length))];
+  chosen.forEach((ph,i)=>{
     const files=ph.files||[ph.file];
     const w=ph.w||"זכרונות";
     if(ph.title) qs.push({w,q:ph.title,tt:true,f:""});
