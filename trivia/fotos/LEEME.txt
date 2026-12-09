@@ -1,7 +1,6 @@
-1. Copia aqui las fotos (jpg, png, webp) y videos cortos (mp4, webm) que quieras usar.
-2. Haz doble clic en  generar-lista.bat  (esta en la carpeta de arriba).
-3. Abre index.html. Aparece la categoria "זכרונות" en el menu.
-
-Para personalizar una foto, edita fotos\fotos.js y agrega campos, por ejemplo:
-  {"file":"fotos/abuelo.jpg","w":"סבא","q":"שאלה משלכם","f":"שאלת המשך"}
+1. Copia aqui las fotos (jpg, png, webp) y videos cortos (mp4, webm).
+2. (Opcional) Abre titulos.txt y escribe un titulo para cada foto, o para dos fotos juntas con +.
+   Cada titulo aparece primero solo en pantalla, y despues la foto.
+3. Doble clic en generar-lista.bat (esta en la carpeta de arriba).
+4. Abre index.html con Chrome. Aparece la categoria "זכרונות" en el menu.
 Teclas: V = reproducir/pausar video.

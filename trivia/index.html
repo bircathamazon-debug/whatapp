@@ -58,6 +58,10 @@
   .pm .ph{margin-bottom:2vh}
   .pm .ph img,.pm .ph video{max-height:35vh}
   .pm .fu{margin-top:2.2vh;padding-top:1.6vh;font-size:clamp(16px,2.9vh,36px)}
+  .ph{display:flex;gap:2vw;justify-content:center;align-items:center}
+  .ph.n2 img,.ph.n2 video{max-width:36vw}
+  .tt .q{font-size:clamp(40px,9vh,120px);font-weight:500}
+  .tt .who{margin-bottom:5vh}
   .q.sm{font-size:clamp(22px,4.2vh,56px)}
   .row{padding:1.9vh 0}
   .chips{display:flex;gap:1vw;margin-top:4.5vh}
@@ -313,17 +317,24 @@ const PHOTO_PROMPTS=[
  {q:"מה הייתם אומרים היום לאדם שבתמונה — ומה הוא היה עונה לכם?", f:"איזה משפט אחד היה חשוב לו לשמוע אז?"}
 ];
 if(window.PHOTOS&&window.PHOTOS.length){
-  CATS.push({name:"זכרונות",ds:"תמונות מהדרך",qs:window.PHOTOS.map((ph,i)=>{
+  const qs=[];
+  window.PHOTOS.forEach((ph,i)=>{
+    const files=ph.files||[ph.file];
+    const w=ph.w||"זכרונות";
+    if(ph.title) qs.push({w,q:ph.title,tt:true,f:""});
     const d=PHOTO_PROMPTS[i%PHOTO_PROMPTS.length];
-    return {w:ph.w||"זכרונות",photo:ph.file,q:ph.q||d.q,f:ph.f||d.f};
-  })});
+    qs.push({w,photos:files,q:ph.q||d.q,f:ph.f||d.f});
+  });
+  CATS.push({name:"זכרונות",ds:"תמונות מהדרך",qs});
 }
 function media(q){
-  if(!q.photo)return "";
-  const src=encodeURI(q.photo);
-  return /\.(mp4|webm)$/i.test(q.photo)
-    ? `<div class="ph"><video id="vid" src="${src}" playsinline loop></video></div>`
-    : `<div class="ph"><img src="${src}" alt=""></div>`;
+  if(!q.photos)return "";
+  return `<div class="ph n${q.photos.length}">`+q.photos.map((f,k)=>{
+    const src=encodeURI(f);
+    return /\.(mp4|webm)$/i.test(f)
+      ? `<video ${k===0?'id="vid" ':''}src="${src}" playsinline loop></video>`
+      : `<img src="${src}" alt="">`;
+  }).join("")+`</div>`;
 }
 
 /* ===== לוגיקה ===== */
@@ -359,7 +370,7 @@ function render(){
     app.innerHTML=`<div class="top"><span>${pad(st.cat+1)} · ${c.name}</span>
       <div class="seg">${c.qs.map((_,k)=>`<i class="${k<st.i?'on':k===st.i?'cur':''}"></i>`).join("")}</div>
       <span dir="ltr">${pad(st.i+1)} / ${c.qs.length}</span></div>
-     <div class="main fade${q.photo?' pm':''}" key="${st.cat}-${st.i}"><div class="who">${q.v&&st.pv!==null?PLAYERS[st.pv]:q.w}</div>${media(q)}<div class="q${q.photo?' sm':''}">${q.v&&st.pv!==null?q.v[PLAYERS[st.pv]]:q.q}</div>${st.fu?`<div class="fu"><small>שאלת המשך</small>${q.f}</div>`:''}${q.v?`<div class="chips"><span class="ch ${st.pv===null?'on':''}" data-pv="-1">כולם</span>${PLAYERS.map((p,k)=>`<span class="ch ${st.pv===k?'on':''}" data-pv="${k}">${p}</span>`).join('')}</div>`:''}</div>
+     <div class="main fade${q.photos?' pm':''}${q.tt?' tt':''}" key="${st.cat}-${st.i}"><div class="who">${q.v&&st.pv!==null?PLAYERS[st.pv]:q.w}</div>${media(q)}<div class="q${q.photos?' sm':''}">${q.v&&st.pv!==null?q.v[PLAYERS[st.pv]]:q.q}</div>${st.fu&&q.f?`<div class="fu"><small>שאלת המשך</small>${q.f}</div>`:''}${q.v?`<div class="chips"><span class="ch ${st.pv===null?'on':''}" data-pv="-1">כולם</span>${PLAYERS.map((p,k)=>`<span class="ch ${st.pv===k?'on':''}" data-pv="${k}">${p}</span>`).join('')}</div>`:''}</div>
      <div class="timer" id="timer"><b></b></div>${bottom(HINT_Q)}`;
   }
   else if(st.screen==="catdone"){

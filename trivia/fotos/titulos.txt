@@ -1,0 +1,9 @@
+# Escribe aqui un titulo para cada foto (o para dos fotos juntas con +).
+# Formato:   archivo.jpg | titulo | pregunta propia (opcional)
+# Las fotos que no aparezcan aqui se agregan igual, sin titulo.
+# Las lineas que empiezan con # se ignoran. Guarda el archivo como UTF-8.
+#
+# Ejemplos (borra el # para usarlos):
+# italia1.jpg + italia2.jpg | הלילה שבו שדה התעופה הפך לחדר שינה
+# bebe.jpg | בלי לספר: מי היה הבכיין הכי גדול בבית?
+# praga.jpg | כשהגענו לפראג, מי ידע בכלל לאן הולכים?
