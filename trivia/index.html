@@ -65,6 +65,7 @@
   .pm .ph.n3 img,.pm .ph.n4 img{max-height:40vh}
   .tt .q{font-size:clamp(40px,9vh,120px);font-weight:500}
   .tt .who{margin-bottom:5vh}
+  .q:empty{display:none}
   .q.sm{font-size:clamp(22px,4.2vh,56px)}
   .row{padding:1.9vh 0}
   .chips{display:flex;gap:1vw;margin-top:4.5vh}
@@ -104,6 +105,7 @@
 <div class="bokeh"></div><div class="frame"></div>
 <div id="app"></div>
 <script src="fotos/fotos.js" onerror="void 0"></script>
+<script src="fotos/preguntas.js" onerror="void 0"></script>
 <script>
 /* ===== הגדרות ===== */
 const PLAYERS = ["אבא","אימא","אליהו","משה","מיכל","יעל"];            // מקשים 1–6
@@ -330,8 +332,8 @@ if(window.PHOTOS&&window.PHOTOS.length){
     const files=ph.files||[ph.file];
     const w=ph.w||"זכרונות";
     if(ph.title) qs.push({w,q:ph.title,tt:true,f:""});
-    const d=PHOTO_PROMPTS[i%PHOTO_PROMPTS.length];
-    qs.push({w,photos:files,q:ph.q||d.q,f:ph.f||d.f});
+    const cq=(window.PHOTO_QS||{})[ph.title]||{};   /* pregunta propia de la foto (fotos/preguntas.js); si no hay, solo la foto */
+    qs.push({w,photos:files,q:ph.q||cq.q||"",f:ph.f||cq.f||""});
   });
   CATS.push({name:"זכרונות",ds:"תמונות מהדרך",qs});
 }
